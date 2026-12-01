@@ -61,6 +61,22 @@
   ],
   "rewrites": [
     {
+      "source": "/ag-koprusu",
+      "destination": "/ag-koprusu/index.html"
+    },
+    {
+      "source": "/ag-koprusu/",
+      "destination": "/ag-koprusu/index.html"
+    },
+    {
+      "source": "/ag-koprusu/:path*",
+      "destination": "/ag-koprusu/:path*"
+    },
+    {
+      "source": "/zirve/:path*",
+      "destination": "/zirve/:path*"
+    },
+    {
       "source": "/dila-8d",
       "destination": "/dila-8d.html"
     },

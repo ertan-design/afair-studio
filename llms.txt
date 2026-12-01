@@ -1,8 +1,27 @@
 # afair.studio
 
-> afair.studio — 4B Kuantum SDF Raymarching, Off-Axis Holodeck Işık Alanı ve 12-bant geniş gamut etkileşimli deneyim merkezi.
+> AFFFAIR STUDIO: her tasarımcıya özel alt alan adı (rufat.afair.studio, dila.afair.studio) ve 360 derece WebGL2 ipek dokuma sergisi sunan, tasarımcıların hem üretim hem canlı sunum yaptığı dijital moda ve kumaş atölyesidir.
 
 ## Sayfalar
 
-- [Ana sayfa](https://afair.studio/): Birincil uygulama ve etkileşim sahnesi.
-- [Zirve Kuantum Galerisi](https://afair.studio/zirve/): 4B Raymarching, Ötesi-AR Holodeck ve Boulderdash arenası.
+- [Ana sayfa](https://afair.studio/): 360 derece yönlendirilebilir 3B ipek dokuma sahnesi (Bakır Atlas, Şampanya İpek, Mürdüm Kadife, Gece İpeği) ve tasarımcı alt-domain üreteci.
+- [Dila Stüdyosu](https://afair.studio/dila/): Renk, iki-mezura terzi ölçümü, 8-konsept senkron sahnesi, prova ve galeri deneyimleri.
+- [Prizma](https://afair.studio/prizma/): Tek DNA profili, 4-Front canlı senkron, Pantone TCX tezgâhı ve 50.000 kapılı pasaport doğrulama arayüzleri.
+- [Final Sürümler](https://afair.studio/final/): Kroma Aynası, PRXS kimlik arşivi, 8 eşzamanlı konsept ve 4-Front senkron final modülleri.
+- [Kromatik Ayna & 8-Konsept](https://afair.studio/final-kromatik-8konsept/): CIE L*a*b* saf siyah vetosu, Pantone TCX ikame tonları ve SHA-256 zincir doğrulaması.
+- [Rufat Couture & SVG Kalıp CAD](https://afair.studio/final-rufat-kalip-cad/): Sumakh, Kharibulbul ve Power of Fire koleksiyon arşivi ile Mezura-A/B canlı SVG/JSON kalıp paftası üretimi.
+- [Higgsfield & 3B Kumaş Sinema](https://afair.studio/final-higgsfield-sinema/): Dolly/Orbit kamera zaman çizelgesi, 2700K-6500K Kelvin ışık ayarı ve sahne ihracı.
+- [Kapasite & Kesinlik Terazisi](https://afair.studio/final-kapasite-terazi/): 3 sınıflı canlı telemetri, Brier skoru kalibrasyonu ve 8-Kural doğrulama paneli.
+- [Lif Atölyesi](https://afair.studio/lif-atolyesi/): Kumaş lif inceleme ve dokuma fikir atölyesi.
+- [Dokuma Ufuk](https://afair.studio/dokuma-ufuk/): Etkileşimli dokuma numunesi ve ilk kıvrım kurgu sahnesi.
+- [Deneyimler](https://afair.studio/deneyimler/): Kumaş dokusu, ışık tutma ve 360 derece inceleme deneyimleri.
+- [Teknik Sergi](https://afair.studio/teknik-sergi/): Kapı sahneleri ve teknik vitrin sergisi.
+- [Tüm Özellikler Kataloğu](https://afair.studio/ozellikler/): Sitedeki tüm bağımsız modül ve özelliklerin dizini.
+
+## Odak Alanları
+
+- 360 derece etkileşimli WebGL2 ipek ve kumaş dokuma simülasyonu
+- Tasarımcı başına bağımsız alt alan adı ve canlı koleksiyon sergisi
+- CIE L*a*b*, Pantone TCX ve Kelvin ışık sıcaklığı tabanlı renk laboratuvarı
+- İki-mezura (Mezura-A beden, Mezura-B hareket ve ışık payı) kalıp ve SVG CAD üretimi
+- Kardeş canlı defile platformu: [afair.live](https://afair.live/)
