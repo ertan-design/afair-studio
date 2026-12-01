@@ -1,187 +1,60 @@
 <!doctype html>
 <html lang="tr">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#2E1165">
-<title>afair.studio — 3B Kumaş &amp; Dokuma Sahnesi</title>
-<style>
-  :root {
-    --bg:#130826; --panel:rgba(46,17,101,.72); --line:rgba(192,133,253,.34);
-    --txt:#F4E8FF; --mut:#C085FD; --acc:#9334EA; --deep:#6B22A8;
-  }
-  * { box-sizing:border-box; margin:0; padding:0; }
-  html,body { width:100%; height:100%; overflow:hidden; background:radial-gradient(circle at 50% 30%, #2E1165 0%, #130826 75%); color:var(--txt); font-family:"Segoe UI",system-ui,sans-serif; }
-  canvas { position:fixed; inset:0; width:100%; height:100%; display:block; cursor:grab; touch-action:none; }
-  canvas:active { cursor:grabbing; }
-  .hud { position:fixed; top:16px; left:18px; right:18px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; z-index:4; pointer-events:none; }
-  .badge { background:var(--panel); border:1px solid var(--line); border-radius:999px; padding:7px 14px; font-size:.78rem; font-weight:700; letter-spacing:.06em; backdrop-filter:blur(10px); }
-  .dock { position:fixed; left:18px; right:18px; bottom:18px; z-index:4; background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:12px 16px; backdrop-filter:blur(12px); display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; }
-  .dock h1 { font-size:1.05rem; font-weight:700; }
-  .dock p { font-size:.8rem; color:var(--mut); }
-  .ctrls { display:flex; gap:12px; align-items:center; flex-wrap:wrap; font-size:.78rem; }
-  input[type=range] { width:96px; accent-color:#C085FD; }
-  a.back { color:#F4E8FF; text-decoration:none; border:1px solid var(--line); padding:6px 12px; border-radius:999px; font-size:.76rem; font-weight:700; background:rgba(147,52,234,.45); }
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#2E1165">
+  <meta name="description" content="AR Ötesi 4B Hacimsel Işık Alanı Sahnesi — Önce navigator.gpu (WebGPU WGSL), yoksa webgl2 (WebGL2 GLSL 3.00) ile Kooima anamorfik portal, 4-yönlü piramit hologram, çift göz stereo ve 16-bakışlı lentiküler matris (#F4E8FF #C085FD #9334EA #6B22A8 #2E1165).">
+  <title>AR Ötesi 4B Işık Alanı &amp; Hologram Sahnesi</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%239334EA'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./holo_sahne.css">
+  <script defer src="./holo_sahne.js"></script>
 </head>
 <body>
-<canvas id="sahne3d"></canvas>
-<div class="hud">
-  <span class="badge" id="gpuMod">Motor: Algılanıyor…</span>
-  <span class="badge">AFAIR.STUDIO · 360° SÜRÜKLE · 3B DOKUMA</span>
-</div>
-<div class="dock">
-  <div>
-    <h1>İpek Dalga Fiziği &amp; 3B Atölye Sahnesi</h1>
-    <p>Fare veya dokunmayla sahneyi çevir; rüzgar hızıyla kumaş kıvrımını yönlendir.</p>
+  <canvas id="holoStage" data-gpu="navigator.gpu|webgl2" aria-label="4B hacimsel ışın yürütme ve ışık alanı hologram sahnesi"></canvas>
+  <video id="camTrackVid" playsinline muted></video>
+  <canvas id="camTrackCnv" width="64" height="48"></canvas>
+
+  <div class="hud-kabuk">
+    <header class="hud-ust">
+      <a class="marka-kapsul" href="../">
+        <span class="spektrum-nokta" aria-hidden="true"></span>
+        <span id="ustMarkaMetin">emre.ertanaraz.com</span>
+      </a>
+      <div class="rozet-kusak">
+        <span class="rozet" id="rozetGpu">GPU: navigator.gpu / webgl2</span>
+        <span class="rozet" id="rozetXr">Işık Alanı: Algılanıyor…</span>
+        <span class="rozet">Grape Soda #9334EA + 12-Bant</span>
+      </div>
+    </header>
+
+    <section class="orta-bolge" id="ar-yok">
+      <div class="etiket-ust">KUANTUM BAŞLANGIÇ SEVİYESİ · AR ÖTESİ 5 GÖRÜNTÜLEME TEKNİĞİ</div>
+      <h1 id="alanBaslik">EMRE · KUANTUM BELGE &amp; IŞIK ALANI</h1>
+      <p id="alanOzet">
+        4B Clifford Hiper-Torus ve Calabi-Yau kırınım kristali; Kooima gözlüksüz anamorfik pencere, 4-yönlü cam piramit hologram, çift göz retinal stereo ve 16-bakışlı lentiküler ışık alanı modlarıyla gerçek zamanlı çalışır.
+      </p>
+      <div class="gecis-linkler">
+        <a class="bag-dugme" href="./vektor.svg">Vektör Amblem (.svg)</a>
+        <a class="bag-dugme" href="../llms.txt">Makine Özeti (llms.txt)</a>
+        <a class="bag-dugme" href="../">Ana Vitrine Dön</a>
+      </div>
+    </section>
+
+    <footer class="hud-alt">
+      <div class="mod-cubuk" role="toolbar" aria-label="AR ötesi görüntüleme modları">
+        <button type="button" class="mod-btn secili" data-mod="0">1 · Gözlüksüz Kooima Portal</button>
+        <button type="button" class="mod-btn" data-mod="1">2 · 4-Yönlü Piramit Hologram</button>
+        <button type="button" class="mod-btn" data-mod="2">3 · Çift Göz Stereo 3B</button>
+        <button type="button" class="mod-btn" data-mod="3">4 · 16-Bakışlı Işık Alanı Quilt</button>
+        <button type="button" class="mod-btn" id="btnWebXr">5 · WebXR Uzamsal AR</button>
+        <button type="button" class="mod-btn" id="btnKamera">👁️ Kamera Baş Takibi</button>
+        <button type="button" class="mod-btn" id="btnSes">🔊 3B HRTF Kuantum Ses</button>
+        <label class="ayar-etiket">4B Boyut (W) <input type="range" id="rngW4" min="0" max="100" value="42"></label>
+        <label class="ayar-etiket">12-Bant Kırınım <input type="range" id="rngDisp" min="0" max="100" value="72"></label>
+      </div>
+      <div class="bant-cubuk" id="bantCubuk" aria-label="12-bant spektral frekans seçici"></div>
+    </footer>
   </div>
-  <div class="ctrls">
-    <label>Rüzgar <input id="ruzgar" type="range" min="10" max="220" value="105"></label>
-    <a class="back" href="../">Ana Sayfaya Dön</a>
-  </div>
-</div>
-<script>
-(() => {
-  "use strict";
-  const cv = document.getElementById("sahne3d");
-  const modEl = document.getElementById("gpuMod");
-  const ruzgarEl = document.getElementById("ruzgar");
-  let yaw = 0.35, pitch = 0.25, dragging = false, lx = 0, ly = 0;
-
-  cv.addEventListener("pointerdown", e => { dragging = true; lx = e.clientX; ly = e.clientY; });
-  window.addEventListener("pointerup", () => { dragging = false; });
-  window.addEventListener("pointermove", e => {
-    if (!dragging) return;
-    yaw += (e.clientX - lx) * 0.008;
-    pitch = Math.max(-0.85, Math.min(0.85, pitch + (e.clientY - ly) * 0.006));
-    lx = e.clientX; ly = e.clientY;
-  });
-
-  function resize() {
-    cv.width = window.innerWidth;
-    cv.height = window.innerHeight;
-  }
-  resize();
-  window.addEventListener("resize", resize);
-
-  async function initWebGPU() {
-    if (!navigator.gpu) return false;
-    try {
-      const adapter = await navigator.gpu.requestAdapter();
-      if (!adapter) return false;
-      const device = await adapter.requestDevice();
-      const ctx = cv.getContext("webgpu");
-      if (!ctx) return false;
-      const format = navigator.gpu.getPreferredCanvasFormat();
-      ctx.configure({ device, format, alphaMode: "premultiplied" });
-
-      const uniformBuf = device.createBuffer({ size: 16, usage: GPUBufferUsage.UNIFORM | GPUBufferUsage.COPY_DST });
-      const wgsl = `
-        struct U { t: f32, yaw: f32, pitch: f32, wind: f32 };
-        @group(0) @binding(0) var<uniform> u: U;
-        struct VOut { @builtin(position) pos: vec4<f32>, @location(0) uv: vec2<f32> };
-        @vertex fn vs(@builtin(vertex_index) i: u32) -> VOut {
-          var p = array<vec2<f32>, 4>(vec2(-1.0,-1.0), vec2(1.0,-1.0), vec2(-1.0,1.0), vec2(1.0,1.0));
-          var o: VOut;
-          o.pos = vec4<f32>(p[i], 0.0, 1.0);
-          o.uv = p[i] * 0.5 + 0.5;
-          return o;
-        }
-        @fragment fn fs(in: VOut) -> @location(0) vec4<f32> {
-          let p = (in.uv - 0.5) * vec2<f32>(1.8, 1.2);
-          let w1 = sin(p.x * 6.5 + u.t * u.wind + u.yaw * 2.0) * cos(p.y * 5.0 - u.t * 0.8 + u.pitch * 2.0);
-          let w2 = sin((p.x + p.y) * 9.0 - u.t * 1.4);
-          let fold = smoothstep(-0.75, 0.85, w1 * 0.7 + w2 * 0.3);
-          let cDeep = vec3<f32>(0.180, 0.067, 0.396);
-          let cMid  = vec3<f32>(0.576, 0.204, 0.918);
-          let cSilk = vec3<f32>(0.753, 0.522, 0.992);
-          let cHigh = vec3<f32>(0.957, 0.910, 1.000);
-          var col = mix(cDeep, cMid, fold);
-          col = mix(col, cSilk, pow(fold, 2.2));
-          col += cHigh * pow(max(0.0, w1 * w2), 3.0) * 0.42;
-          return vec4<f32>(col, 1.0);
-        }`;
-      const mod = device.createShaderModule({ code: wgsl });
-      const pipe = device.createRenderPipeline({
-        layout: "auto",
-        vertex: { module: mod, entryPoint: "vs" },
-        fragment: { module: mod, entryPoint: "fs", targets: [{ format }] },
-        primitive: { topology: "triangle-strip" }
-      });
-      const bg = device.createBindGroup({ layout: pipe.getBindGroupLayout(0), entries: [{ binding: 0, resource: { buffer: uniformBuf } }] });
-
-      modEl.textContent = "Motor: WebGPU 3B Dokuma Aktif";
-      function frame(ms) {
-        const w = Number(ruzgarEl.value) / 100;
-        device.queue.writeBuffer(uniformBuf, 0, new Float32Array([ms * 0.001, yaw, pitch, w]));
-        const enc = device.createCommandEncoder();
-        const pass = enc.beginRenderPass({ colorAttachments: [{ view: ctx.getCurrentTexture().createView(), clearValue: { r: 0.07, g: 0.03, b: 0.15, a: 1 }, loadOp: "clear", storeOp: "store" }] });
-        pass.setPipeline(pipe);
-        pass.setBindGroup(0, bg);
-        pass.draw(4);
-        pass.end();
-        device.queue.submit([enc.finish()]);
-        requestAnimationFrame(frame);
-      }
-      requestAnimationFrame(frame);
-      return true;
-    } catch (_e) {
-      return false;
-    }
-  }
-
-  function initWebGL2() {
-    const gl = cv.getContext("webgl2");
-    if (!gl) { modEl.textContent = "Motor: 3B Bağlam Desteklenmedi"; return; }
-    modEl.textContent = "Motor: WebGL2 3B İpek Sahnesi Aktif";
-    const vs = `#version 300 es
-      in vec2 p; out vec2 vUv;
-      void main(){ vUv = p * 0.5 + 0.5; gl_Position = vec4(p, 0.0, 1.0); }`;
-    const fs = `#version 300 es
-      precision highp float;
-      in vec2 vUv; uniform float t; uniform float yaw; uniform float pitch; uniform float wind;
-      out vec4 o;
-      void main(){
-        vec2 p = (vUv - 0.5) * vec2(1.8, 1.2);
-        float w1 = sin(p.x * 6.5 + t * wind + yaw * 2.0) * cos(p.y * 5.0 - t * 0.8 + pitch * 2.0);
-        float w2 = sin((p.x + p.y) * 9.0 - t * 1.4);
-        float fold = smoothstep(-0.75, 0.85, w1 * 0.7 + w2 * 0.3);
-        vec3 cDeep = vec3(0.180, 0.067, 0.396);
-        vec3 cMid  = vec3(0.576, 0.204, 0.918);
-        vec3 cSilk = vec3(0.753, 0.522, 0.992);
-        vec3 cHigh = vec3(0.957, 0.910, 1.000);
-        vec3 col = mix(cDeep, cMid, fold);
-        col = mix(col, cSilk, pow(fold, 2.2));
-        col += cHigh * pow(max(0.0, w1 * w2), 3.0) * 0.42;
-        o = vec4(col, 1.0);
-      }`;
-    const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s; };
-    const prog = gl.createProgram();
-    gl.attachShader(prog, sh(gl.VERTEX_SHADER, vs));
-    gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, fs));
-    gl.linkProgram(prog);
-    gl.useProgram(prog);
-    const buf = gl.createBuffer();
-    gl.bindBuffer(gl.ARRAY_BUFFER, buf);
-    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
-    const loc = gl.getAttribLocation(prog, "p");
-    gl.enableVertexAttribArray(loc);
-    gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-    const uT = gl.getUniformLocation(prog, "t"), uY = gl.getUniformLocation(prog, "yaw"), uP = gl.getUniformLocation(prog, "pitch"), uW = gl.getUniformLocation(prog, "wind");
-    function frame(ms) {
-      gl.viewport(0, 0, cv.width, cv.height);
-      gl.uniform1f(uT, ms * 0.001);
-      gl.uniform1f(uY, yaw);
-      gl.uniform1f(uP, pitch);
-      gl.uniform1f(uW, Number(ruzgarEl.value) / 100);
-      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
-      requestAnimationFrame(frame);
-    }
-    requestAnimationFrame(frame);
-  }
-
-  initWebGPU().then(ok => { if (!ok) initWebGL2(); });
-})();
-</script>
 </body>
 </html>
